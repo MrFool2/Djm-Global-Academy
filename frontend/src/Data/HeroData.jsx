@@ -3,18 +3,18 @@ const HeroData=[
         id:1,
         icon:"🏆",
         number:"96%",
-        label:"Highest Class X Score",
+        label:"Academic Excellence",
     },
     {
         id:2,
         icon:"👥",
         number:"7",
-        label:"Class X Toppers"
+        label:"Academic Achievers"
     },
     {
         id:3,
         icon:"★",
-        number:"1",
+        number:"3",
         label:"JNV Selection",
         extra:"Class 6"
     },

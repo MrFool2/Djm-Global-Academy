@@ -29,7 +29,7 @@ export default function Testimonials() {
               </div>
 
               <div>
-                <strong>Parent of Class X Student</strong>
+                <strong>Parent of Class VIII Student</strong>
                 <small>DJM Global Academy</small>
               </div>
             </div>

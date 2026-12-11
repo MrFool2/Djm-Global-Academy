@@ -1,106 +1,109 @@
+
 import { NavLink } from "react-router-dom";
-import AchievementData from "../../Data/AchievementsData";
+
+import {
+  achievementHeading,
+  achievementHighlights,
+  achievementSelections,
+  achievementTrophy,
+} from "../../Data/AchievementsData";
+
 import schoolImages from "../../Data/LinkData";
 
 export default function Result() {
   return (
     <section id="results" className="results section">
 
-        <div className="section-heading">
+      {/* Heading */}
+      <div className="section-heading">
+        <div>
+          <span className="eyebrow">
+            {achievementHeading.eyebrow}
+          </span>
 
-          <div>
-            <span className="eyebrow">
-              OUR RESULTS
-            </span>
+          <h2>{achievementHeading.title}</h2>
 
-            <h2>Results & Achievements</h2>
-
-            <p>
-              Consistent performance. Countless success stories.
-            </p>
-          </div>
-
-          <NavLink to={"/Results"} className="view-link">
-            View All Results →
-          </NavLink>
-
+          <p>{achievementHeading.description}</p>
         </div>
 
+        <NavLink
+          to={achievementHeading.buttonLink}
+          className="view-link"
+        >
+          {achievementHeading.buttonText}
+        </NavLink>
+      </div>
 
-        <div className="results-grid">
+      <div className="results-grid">
 
-          <div className="big-result-card">
-
-            <span>HIGHEST CLASS X SCORE</span>
-
-            <strong>96%</strong>
-
-            <p>
-              Academic excellence that speaks for itself.
-            </p>
-
-          </div>
-
-
-          <div className="achievement-card">
-
-            <div className="student-row">
-
-              {["A", "B", "C", "D", "E", "F"].map(
-                (student) => (
-                  <div className="student-avatar" key={student}>
-                    {student}
-                  </div>
-                )
-              )}
-
-            </div>
-
-            <div className="achievement-bottom">
-              <strong>7</strong>
-
-              <div>
-                <b>Class X Toppers</b>
-                <small>Session 2025–26</small>
-              </div>
-
-              <span>+</span>
-            </div>
-
-          </div>
-          {
-
-            AchievementData.map((item)=>(
-
-                <div className="selection-card">
-
-                    <strong>{item.id}</strong>
-                    <span>{item.title}</span>
-                    <small>{item.text}</small>
-
-                </div>
-            ))
-          }
-
-
-          
-
-
+        {/* Main Highlights */}
+        {achievementHighlights.map((item) => (
           <div
-            className="trophy-card"
-            style={{
-              backgroundImage:
-                `url(${schoolImages.students})`,
-            }}
+            className={
+              item.type === "score"
+                ? "big-result-card"
+                : "achievement-card"
+            }
+            key={item.id}
           >
-            <div>
-              <span>Academic &</span>
-              <strong>Competitive<br />Achievements</strong>
-            </div>
-          </div>
+            {item.type === "score" ? (
+              <>
+                <span>{item.title}</span>
+                <strong>{item.value}</strong>
+                <p>{item.description}</p>
+              </>
+            ) : (
+              <>
+                <div className="student-row">
+                  {item.avatars.map((student) => (
+                    <div className="student-avatar" key={student}>
+                      {student}
+                    </div>
+                  ))}
+                </div>
 
+                <div className="achievement-bottom">
+                  <strong>{item.value}</strong>
+
+                  <div>
+                    <b>{item.title}</b>
+                    <small>{item.description}</small>
+                  </div>
+
+                  <span>+</span>
+                </div>
+              </>
+            )}
+          </div>
+        ))}
+
+        {/* Selection Cards */}
+        {achievementSelections.map((item) => (
+          <div className="selection-card" key={item.id}>
+            <strong>{item.value}</strong>
+            <span>{item.title}</span>
+            <small>{item.description}</small>
+          </div>
+        ))}
+
+        {/* Trophy Card */}
+        <div
+          className="trophy-card"
+          style={{
+            backgroundImage: `url(${schoolImages.students})`,
+          }}
+        >
+          <div>
+            <span>{achievementTrophy.firstLine}</span>
+            <strong>
+              {achievementTrophy.secondLine}
+              <br />
+              {achievementTrophy.thirdLine}
+            </strong>
+          </div>
         </div>
 
-      </section>
-  )
+      </div>
+    </section>
+  );
 }

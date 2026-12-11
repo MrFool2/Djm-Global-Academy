@@ -41,14 +41,14 @@ const eligibility = [
   },
   {
     icon: "🎓",
-    title: "Classes VI – IX",
+    title: "Classes VI – VIII",
     text: "Academic assessment",
   },
-  {
-    icon: "▤",
-    title: "Class X",
-    text: "As per school norms",
-  },
+  // {
+  //   icon: "▤",
+  //   title: "Class X",
+  //   text: "As per school norms",
+  // },
 ];
 
 const documents = [
@@ -224,7 +224,7 @@ export default function Admissions() {
         <div className="info-item">
           <div className="info-icon">♙</div>
           <div>
-            <strong>Nursery – X</strong>
+            <strong>Nursery – VIII</strong>
             <span>Classes</span>
           </div>
         </div>
@@ -483,7 +483,7 @@ export default function Admissions() {
                 <span>☎</span>
                 <div>
                   <small>Need help? Call us</small>
-                  <strong>+91 XXXXX XXXXX</strong>
+                  <strong>+91 9410 450524</strong>
                 </div>
               </div>
 
@@ -491,7 +491,7 @@ export default function Admissions() {
                 <span>✉</span>
                 <div>
                   <small>Email us</small>
-                  <strong>admissions@djmglobalacademy.com</strong>
+                  <strong>djmglobalacademy@gmail.com</strong>
                 </div>
               </div>
 
@@ -551,8 +551,8 @@ export default function Admissions() {
                   <option>Class VI</option>
                   <option>Class VII</option>
                   <option>Class VIII</option>
-                  <option>Class IX</option>
-                  <option>Class X</option>
+                  {/* <option>Class IX</option>
+                  <option>Class X</option> */}
                 </select>
               </div>
 
